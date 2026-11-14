@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const revealElements = document.querySelectorAll(
-        ".technology-card, .project, .process-step, .contact-card"
+        ".service-card, .project, .process-step, .contact-card"
     );
 
     if ("IntersectionObserver" in window && !reducedMotion.matches) {
@@ -68,5 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
             const card = event.target.closest(".reveal-pending");
             if (card) card.classList.remove("reveal-pending");
         });
+    }
+    if ('IntersectionObserver' in window) {
+        const navLinks = [...document.querySelectorAll('.desktop-nav a')];
+        const observer = new IntersectionObserver(entries => {
+            const visible = entries.filter(entry => entry.isIntersecting).at(-1);
+            if (!visible) return;
+            navLinks.forEach(link => {
+                if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }, {rootMargin: '-15% 0px -55% 0px', threshold: 0});
+        document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
     }
 });

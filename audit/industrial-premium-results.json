@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-14",
+  "branch": "design/industrial-premium",
+  "baseline": "cc8fd7e",
+  "browser": "Chrome/157.0.8103.52",
+  "scope": "Local-only Industrial Premium alternative; no push, merge, production deployment or cPanel changes.",
+  "checks": {
+    "passed": 214,
+    "failed": 0
+  },
+  "layout": {
+    "homepageWidths": [
+      320,
+      360,
+      390,
+      430,
+      600,
+      760,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "privacyWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "brokenImages": 0
+  },
+  "coverage": [
+    "HTML validation",
+    "SEO head preserved",
+    "privacy content preserved",
+    "main unchanged",
+    "cPanel/robots/sitemap unchanged",
+    "keyboard/skip link/focus loop/Escape",
+    "anchor history and contact links",
+    "menu on resize and in landscape",
+    "initial and live reduced motion",
+    "no JavaScript",
+    "CSS motion <= 3.6 seconds",
+    "no cookies/storage",
+    "comparison controls",
+    "CSP",
+    "all images load",
+    "no false service-card click affordances",
+    "correct cache hashes"
+  ],
+  "axe": [
+    {
+      "url": "/",
+      "width": 390,
+      "version": "4.14.0",
+      "violations": [],
+      "manualChecks": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "url": "/",
+      "width": 1440,
+      "version": "4.14.0",
+      "violations": [],
+      "manualChecks": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "url": "/privacy.html",
+      "width": 390,
+      "version": "4.14.0",
+      "violations": [],
+      "manualChecks": []
+    },
+    {
+      "url": "/privacy.html",
+      "width": 1440,
+      "version": "4.14.0",
+      "violations": [],
+      "manualChecks": []
+    }
+  ],
+  "browserErrors": [],
+  "lighthouse": [
+    {
+      "variant": "original",
+      "mode": "mobile",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 50,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 2967,
+        "largest-contentful-paint": 3450.5,
+        "total-blocking-time": 2934.5,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 723184
+      },
+      "warnings": [],
+      "runtimeError": null
+    },
+    {
+      "variant": "industrial",
+      "mode": "mobile",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 73,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1886,
+        "largest-contentful-paint": 3135,
+        "total-blocking-time": 764.5,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 537638
+      },
+      "warnings": [],
+      "runtimeError": null
+    },
+    {
+      "variant": "original",
+      "mode": "desktop",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 448.19133040028373,
+        "largest-contentful-paint": 840.3826608005675,
+        "total-blocking-time": 126,
+        "cumulative-layout-shift": 0.000928819718063217,
+        "total-byte-weight": 998323
+      },
+      "warnings": [],
+      "runtimeError": null
+    },
+    {
+      "variant": "industrial",
+      "mode": "desktop",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 562.766,
+        "largest-contentful-paint": 929.6490000000001,
+        "total-blocking-time": 136.00000000000006,
+        "cumulative-layout-shift": 0.003348977960919943,
+        "total-byte-weight": 1038550
+      },
+      "warnings": [],
+      "runtimeError": null
+    }
+  ],
+  "lighthouseMethod": "Lighthouse 13.6.0, isolated Chrome, Node loopback servers with identical headers/CSP and no-store; baseline resources cached on the server before measurement. Mobile default simulated throttling; desktop official desktop config. One run per variant/profile, sequential, cold browser navigation. Lab comparison, not production Core Web Vitals.",
+  "images": {
+    "source": "Existing repository asset assets/project-dpd.jpg; illustration only, not evidence of a specific project.",
+    "generated": false,
+    "variants": [
+      {
+        "file": "assets/industrial-architecture-1448.webp",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 256742
+      },
+      {
+        "file": "assets/industrial-architecture-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 128692
+      }
+    ],
+    "originalAssetsPreserved": true
+  },
+  "sourceChecksums": {
+    "index.html": "b2c6438a123466cd626f4e5760f8367a855bdc1cdeaee2cbe831031d284cc593",
+    "style.css": "3635adbfb86539fbf54becde49d1a0f07a17e802b1bc2541645bae7134ab4714",
+    "script.js": "4623b9bf84070670c58205c65fcdca73537a980d70be5ce29dadd647a1b1d62d",
+    "privacy.html": "24555fc6c0a3255abe52753cb9baf269d00cfb26db1a9de52d1fb4145ecee818"
+  },
+  "remainingManualChecks": "Axe marks complex photo backgrounds and some icon-only link labels for manual inspection. Viewed desktop/mobile screenshots and checked explicit project-link labels; full WCAG certification is outside these automated checks. Browser tests used Chrome; Safari and Firefox were not included.",
+  "localEvidence": [
+    ".idea/industrial-qa-results.json",
+    ".idea/industrial-hero-1440.png",
+    ".idea/industrial-hero-390.png",
+    ".idea/industrial-full-1440.png",
+    ".idea/industrial-full-390.png",
+    ".idea/industrial-lighthouse-*.html"
+  ]
+}
