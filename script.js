@@ -41,6 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const stage = document.querySelector(".tech-stage");
+    document.querySelectorAll(".tech-radio").forEach(radio => radio.addEventListener("change", () =>
+        stage.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" })));
+
     const camera = document.querySelector(".camera");
     if (camera && !reducedMotion.matches) {
         const scan = () => {
@@ -57,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const LENS = [[22.1, 51, 12.2], [31.2, 52.3, 16.1], [42.4, 53.3, 18.7]]; // [x, y, szerokość] obiektywu w %, dla klatek 0, 12, 24
             const canvas = camera.querySelector("canvas");
             const context = canvas.getContext("2d");
-            const frames = new Image();
+            let frames, last = 0;
             let position = START, target = START, drawn = -1, running = false;
 
             const draw = () => {
@@ -71,22 +75,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["--lens-x", "--lens-y", "--lens-w"].forEach((name, i) =>
                     camera.style.setProperty(name, LENS[half][i] + (LENS[half + 1][i] - LENS[half][i]) * mix + "%"));
             };
-            const step = () => {
-                position += (target - position) * .09;
+            const step = now => {
+                position += (target - position) * (1 - Math.exp(-Math.min(now - last, 50) / 90));
+                last = now;
                 running = !reducedMotion.matches && Math.abs(target - position) > .05;
                 draw();
                 if (running) requestAnimationFrame(step);
             };
-            frames.onload = () => {
+            const start = bitmap => {
+                frames = bitmap;
                 draw();
                 camera.classList.add("live");
                 window.addEventListener("pointermove", event => {
                     if (event.pointerType === "touch" || window.scrollY > window.innerHeight) return;
                     target = event.clientX / window.innerWidth * LAST;
-                    if (!running) { running = true; requestAnimationFrame(step); }
+                    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
                 }, { passive: true });
             };
-            window.addEventListener("load", () => { frames.src = "assets/camera-frames.webp"; });
+            // Dekodowanie poza głównym wątkiem; przy błędzie zostaje statyczna kamera.
+            fetch("assets/camera-frames.webp")
+                .then(response => response.ok ? response.blob() : Promise.reject())
+                .then(createImageBitmap)
+                .then(start)
+                .catch(() => {});
         }
     }
 
