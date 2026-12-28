@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Klatki obrotu (siatka 5 x 5) pobiera tylko urządzenie z myszą.
         if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
             const COLUMNS = 5, LAST = 24, START = 10;
-            const LENS = [[22.1, 51, 12.2], [31.2, 52.3, 16.1], [42.4, 53.3, 18.7]]; // [x, y, szerokość] obiektywu w %, dla klatek 0, 12, 24
+            const LENS = [[22.1, 50.3, 11.4], [31.2, 51.7, 15.1], [42.4, 52.6, 17.4]]; // [x, y, szerokość] obiektywu w %, dla klatek 0, 12, 24
             const canvas = camera.querySelector("canvas");
             const context = canvas.getContext("2d");
             let frames, last = 0;
