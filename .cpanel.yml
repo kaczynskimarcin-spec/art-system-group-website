@@ -8,3 +8,8 @@ deployment:
     - /bin/cp robots.txt sitemap.xml "$DEPLOYPATH"
     - /bin/cp privacy.html "$DEPLOYPATH"
     - /bin/cp index.html "$DEPLOYPATH"
+    # Reguły dodane przez hosting zostają: nasz blok jest podmieniany między znacznikami.
+    - /bin/touch "$DEPLOYPATH/.htaccess"
+    - /bin/sed -i '/^# BEGIN ART SYSTEM$/,/^# END ART SYSTEM$/d' "$DEPLOYPATH/.htaccess"
+    - /bin/sed -i -e '$a\' "$DEPLOYPATH/.htaccess"
+    - /bin/cat .htaccess >> "$DEPLOYPATH/.htaccess"

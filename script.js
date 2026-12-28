@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (menuButton && mobileMenu) {
-        const desktop = window.matchMedia("(min-width: 761px)");
+        const desktop = window.matchMedia("(min-width: 901px)");
         const background = document.querySelectorAll("main, .site-footer, .site-header .brand");
         const menuLinks = [...mobileMenu.querySelectorAll("a")];
         let isOpen = false;
@@ -41,34 +41,55 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const revealElements = document.querySelectorAll(
-        ".service-card, .project, .process-step, .contact-card"
-    );
-
-    if ("IntersectionObserver" in window && !reducedMotion.matches) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.remove("reveal-pending");
-                observer.unobserve(entry.target);
-            });
-        }, { threshold: 0.05 });
-
-        revealElements.forEach(element => {
-            element.classList.add("reveal-pending");
-            observer.observe(element);
-        });
-
-        const showAll = () => {
-            revealElements.forEach(element => element.classList.remove("reveal-pending"));
-            observer.disconnect();
+    const camera = document.querySelector(".camera");
+    if (camera && !reducedMotion.matches) {
+        const scan = () => {
+            camera.classList.remove("scanning");
+            void camera.offsetWidth;
+            camera.classList.add("scanning");
         };
-        reducedMotion.addEventListener("change", showAll, { once: true });
-        document.addEventListener("focusin", event => {
-            const card = event.target.closest(".reveal-pending");
-            if (card) card.classList.remove("reveal-pending");
-        });
+        scan();
+        camera.addEventListener("pointerenter", scan);
+
+        // Klatki obrotu (siatka 5 x 5) pobiera tylko urządzenie z myszą.
+        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+            const COLUMNS = 5, LAST = 24, START = 10;
+            const LENS = [[22.1, 51, 12.2], [31.2, 52.3, 16.1], [42.4, 53.3, 18.7]]; // [x, y, szerokość] obiektywu w %, dla klatek 0, 12, 24
+            const canvas = camera.querySelector("canvas");
+            const context = canvas.getContext("2d");
+            const frames = new Image();
+            let position = START, target = START, drawn = -1, running = false;
+
+            const draw = () => {
+                const frame = Math.round(position);
+                if (frame === drawn) return;
+                drawn = frame;
+                const { width, height } = canvas;
+                context.clearRect(0, 0, width, height);
+                context.drawImage(frames, frame % COLUMNS * width, Math.floor(frame / COLUMNS) * height, width, height, 0, 0, width, height);
+                const half = frame < 12 ? 0 : 1, mix = frame / 12 - half;
+                ["--lens-x", "--lens-y", "--lens-w"].forEach((name, i) =>
+                    camera.style.setProperty(name, LENS[half][i] + (LENS[half + 1][i] - LENS[half][i]) * mix + "%"));
+            };
+            const step = () => {
+                position += (target - position) * .09;
+                running = !reducedMotion.matches && Math.abs(target - position) > .05;
+                draw();
+                if (running) requestAnimationFrame(step);
+            };
+            frames.onload = () => {
+                draw();
+                camera.classList.add("live");
+                window.addEventListener("pointermove", event => {
+                    if (event.pointerType === "touch" || window.scrollY > window.innerHeight) return;
+                    target = event.clientX / window.innerWidth * LAST;
+                    if (!running) { running = true; requestAnimationFrame(step); }
+                }, { passive: true });
+            };
+            window.addEventListener("load", () => { frames.src = "assets/camera-frames.webp"; });
+        }
     }
+
     if ('IntersectionObserver' in window) {
         const navLinks = [...document.querySelectorAll('.desktop-nav a')];
         const observer = new IntersectionObserver(entries => {
