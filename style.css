@@ -59,6 +59,13 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .header-contact { color: #fff; background: var(--ink); }
 .button-primary { min-height: 56px; padding: 0 30px; font-size: 16px; color: #fff; background: var(--blue); }
 .text-link { padding: 12px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color .2s; }
+.lang { position: relative; font-size: 15px; font-weight: 600; }
+.lang summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 8px; list-style: none; cursor: pointer; }
+.lang summary::-webkit-details-marker { display: none; }
+.flag { flex-shrink: 0; width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(12, 26, 41, .16); }
+.lang div { position: absolute; top: 50px; right: 0; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(12, 26, 41, .16); }
+.lang a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 28px 0 12px; border-radius: 8px; }
+.lang a[aria-current] { color: var(--blue); }
 .mobile-menu-button { display: none; width: 44px; height: 44px; padding: 0 11px; border: 0; color: var(--ink); background: none; cursor: pointer; }
 .mobile-menu-button span { display: block; height: 2px; margin: 6px 0; background: currentColor; transition: transform .2s; }
 .menu-open .mobile-menu-button span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -152,6 +159,7 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .footer-company, .footer-links { display: flex; flex-direction: column; }
 
 @media (hover: hover) {
+    .lang a:hover { background: var(--bg); }
     .desktop-nav a:hover, .legal-link:hover { color: var(--blue); }
     .header-contact:hover { background: var(--blue); }
     .button-primary:hover { background: #0846ba; }
@@ -170,10 +178,11 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
     .camera { position: relative; top: auto; right: auto; width: min(100%, 620px); margin: 12px auto 0; translate: none; }
     .clients { flex-direction: column; align-items: start; }
     .clients ul { width: 100%; display: grid; grid-template-columns: repeat(3, auto); }
-    .tech-layout { grid-template-columns: 1fr 1fr; grid-template-rows: auto; column-gap: 20px; }
+    .tech-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; column-gap: 20px; }
     .tech-label { grid-column: auto; justify-content: start; padding: 14px 0; font-size: 15px; line-height: 1.45; }
     .tech-label:last-of-type { grid-column: 1 / -1; }
-    .tech-label strong { font-size: 27px; }
+    .tech-label { hyphens: auto; }
+    .tech-label strong { font-size: clamp(20px, 6.2vw, 27px); }
     .tech-radio:checked + .tech-label strong { translate: none; }
     .tech-radio { grid-column: 1 / -1; grid-row: 1; }
     .tech-stage { grid-column: 1 / -1; grid-row: 1; min-height: 0; aspect-ratio: 1.1; margin-bottom: 12px; }
@@ -184,7 +193,10 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 }
 @media (max-width: 560px) {
     body { font-size: 16px; }
-    .header-contact { display: none; }
+    .header-contact, .lang summary span { display: none; }
+    .header-actions { gap: 0; }
+    .site-header { gap: 8px; }
+    .site-header .brand img { width: min(198px, 50vw); }
     .experience, .contact-cards, .process { grid-template-columns: 1fr; }
     .project-grid img, .process-photo, .tech-stage { border-radius: 18px; }
 }

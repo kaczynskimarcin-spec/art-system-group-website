@@ -18,8 +18,8 @@ Options -Indexes
     RewriteCond %{HTTP:X-Forwarded-Proto} !=https
     RewriteRule ^ https://artsystem-group.pl%{REQUEST_URI} [R=301,L,NE]
 
-    RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
-    RewriteRule ^index\.html$ https://artsystem-group.pl/ [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+(?:(?:en|de)/)?index\.html[?\s] [NC]
+    RewriteRule ^((?:en|de)/)?index\.html$ https://artsystem-group.pl/$1 [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

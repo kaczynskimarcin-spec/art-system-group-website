@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const desktop = window.matchMedia("(min-width: 901px)");
         const background = document.querySelectorAll("main, .site-footer, .site-header .brand");
         const menuLinks = [...mobileMenu.querySelectorAll("a")];
+        const openLabel = menuButton.getAttribute("aria-label");
         let isOpen = false;
 
         const setMenuOpen = (open, returnFocus = false) => {
@@ -15,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mobileMenu.classList.toggle("open", open);
             document.body.classList.toggle("menu-open", open);
             menuButton.setAttribute("aria-expanded", String(open));
-            menuButton.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+            menuButton.setAttribute("aria-label", open ? menuButton.dataset.close : openLabel);
             background.forEach(element => { element.inert = open; });
             if (open) menuLinks[0]?.focus();
             else if (returnFocus) menuButton.focus();
@@ -38,6 +39,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.preventDefault();
                 controls[next].focus();
             }
+        });
+    }
+
+    const lang = document.querySelector(".lang");
+    if (lang) {
+        document.addEventListener("click", event => { if (!lang.contains(event.target)) lang.open = false; });
+        lang.addEventListener("keydown", event => {
+            if (event.key !== "Escape") return;
+            lang.open = false;
+            lang.querySelector("summary").focus();
         });
     }
 
@@ -93,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }, { passive: true });
             };
             // Dekodowanie poza głównym wątkiem; przy błędzie zostaje statyczna kamera.
-            fetch("assets/camera-frames.webp")
+            fetch("/assets/camera-frames.webp")
                 .then(response => response.ok ? response.blob() : Promise.reject())
                 .then(createImageBitmap)
                 .then(start)

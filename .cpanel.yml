@@ -7,6 +7,7 @@ deployment:
     - /bin/cp style.css script.js "$DEPLOYPATH"
     - /bin/cp robots.txt sitemap.xml "$DEPLOYPATH"
     - /bin/cp privacy.html "$DEPLOYPATH"
+    - /bin/cp -R en de "$DEPLOYPATH"
     - /bin/cp index.html "$DEPLOYPATH"
     # Reguły dodane przez hosting zostają: nasz blok jest podmieniany między znacznikami.
     - /bin/touch "$DEPLOYPATH/.htaccess"
