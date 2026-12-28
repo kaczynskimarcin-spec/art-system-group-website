@@ -42,6 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Po starcie doczytuje zdjęcia z dalszych sekcji, żeby były gotowe przy skoku z menu.
+    window.addEventListener("load", () => document.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = "eager"; }));
+
     const lang = document.querySelector(".lang");
     if (lang) {
         document.addEventListener("click", event => { if (!lang.contains(event.target)) lang.open = false; });
