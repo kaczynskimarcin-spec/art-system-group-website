@@ -81,11 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
         scan();
         camera.addEventListener("pointerenter", scan);
 
-        // Klatki obrotu (siatka 5 x 5) pobiera tylko urządzenie z myszą.
-        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+        // Klatki obrotu (siatka 5 x 5): z myszą kamera idzie za kursorem, na dotyk za palcem i przewijaniem.
+        const mouse = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
+        if (mouse || !navigator.connection?.saveData) {
             const COLUMNS = 5, LAST = 24, START = 10;
             const LENS = [[22.1, 50.3, 11.4], [31.2, 51.7, 15.1], [42.4, 52.6, 17.4]]; // [x, y, szerokość] obiektywu w %, dla klatek 0, 12, 24
             const canvas = camera.querySelector("canvas");
+            if (!mouse) [canvas.width, canvas.height] = [800, 576];
             const context = canvas.getContext("2d");
             let frames, last = 0;
             let position = saved.position ?? START, target = position, drawn = -1, running = false;
@@ -117,26 +119,48 @@ document.addEventListener("DOMContentLoaded", () => {
                 draw();
                 if (running) requestAnimationFrame(step);
             };
+            const turnTo = value => {
+                target = Math.min(LAST, Math.max(0, value));
+                camera.classList.add("live");
+                if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+            };
             const start = bitmap => {
                 frames = bitmap;
                 draw();
-                camera.classList.add("live");
                 state.saveCamera = () => {
                     state.position = drawn;
                     state.image = canvas.toDataURL("image/webp", .9);
                 };
-                window.addEventListener("pointermove", event => {
-                    if (event.pointerType === "touch" || window.scrollY > window.innerHeight) return;
-                    target = event.clientX / window.innerWidth * LAST;
-                    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+                if (mouse) {
+                    camera.classList.add("live");
+                    window.addEventListener("pointermove", event => {
+                        if (event.pointerType === "touch" || window.scrollY > window.innerHeight) return;
+                        turnTo(event.clientX / window.innerWidth * LAST);
+                    }, { passive: true });
+                    return;
+                }
+                let fingerX = null, scroll = window.scrollY;
+                camera.addEventListener("pointerdown", event => { fingerX = event.clientX; });
+                camera.addEventListener("pointermove", event => {
+                    if (fingerX === null) return;
+                    turnTo(target + (event.clientX - fingerX) / camera.clientWidth * LAST * 1.3);
+                    fingerX = event.clientX;
+                });
+                ["pointerup", "pointercancel"].forEach(name => window.addEventListener(name, () => { fingerX = null; }));
+                window.addEventListener("scroll", () => {
+                    const moved = window.scrollY - scroll;
+                    scroll = window.scrollY;
+                    if (scroll < window.innerHeight * 1.5) turnTo(target + moved / window.innerHeight * 18);
                 }, { passive: true });
             };
             // Dekodowanie poza głównym wątkiem; przy błędzie zostaje statyczna kamera.
-            fetch("/assets/camera-frames.webp")
+            const load = () => fetch(`/assets/camera-frames${mouse ? "" : "-mobile"}.webp`)
                 .then(response => response.ok ? response.blob() : Promise.reject())
-                .then(createImageBitmap)
+                .then(blob => createImageBitmap(blob))
                 .then(start)
                 .catch(() => {});
+            if (mouse) load();
+            else window.addEventListener("load", load);
         }
     }
 
