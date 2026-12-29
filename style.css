@@ -25,7 +25,7 @@
     --surface: #f3f7fb;
     --line: #c3d0dd;
     --blue: #0b57e3;
-    --navy: #0a1f49;
+    --bar: #363d46;
     --gutter: clamp(20px, 5vw, 88px);
     --ease: cubic-bezier(.2, .7, .2, 1);
     color-scheme: light;
@@ -49,13 +49,13 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .skip-link { position: fixed; top: 12px; left: 20px; z-index: 30; padding: 12px 20px; color: #fff; background: var(--ink); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
-.site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; padding: 0 var(--gutter); color: #fff; background: var(--navy); }
-.site-header :focus-visible, .privacy-header :focus-visible { outline-color: #8ab8ff; }
+.site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; padding: 0 var(--gutter); color: #fff; background: var(--bar); }
+.site-header :focus-visible, .privacy-header :focus-visible { outline-color: #a3c8ff; }
 .brand { display: inline-block; flex-shrink: 0; }
 .brand img { width: 198px; height: auto; }
 .desktop-nav { display: flex; gap: clamp(20px, 3vw, 44px); font-size: 16px; font-weight: 500; }
 .desktop-nav a { padding: 10px 0; transition: color .2s; }
-.desktop-nav a[aria-current] { color: #8ab8ff; }
+.desktop-nav a[aria-current] { color: #a3c8ff; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .header-contact, .button-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 600; transition: background .2s, color .2s; }
 .header-contact { color: #fff; background: var(--blue); }
@@ -181,7 +181,7 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .clients + .page-end { padding-top: clamp(48px, 5vw, 88px); }
 .page-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-top: clamp(32px, 3.4vw, 60px); border-top: 1px solid var(--line); }
 
-.privacy-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; padding: 0 var(--gutter); color: #fff; background: var(--navy); }
+.privacy-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; padding: 0 var(--gutter); color: #fff; background: var(--bar); }
 .nav-contact { padding: 10px 0; font-size: 15px; }
 .privacy-page { max-width: 780px; margin: auto; padding: 56px 24px 100px; overflow-wrap: anywhere; }
 .privacy-page .eyebrow { display: none; }
@@ -196,8 +196,8 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 @media (hover: hover) {
     .lang a:hover { background: var(--bg); }
     .legal-link:hover, .page-links a:hover { color: var(--blue); }
-    .desktop-nav a:hover { color: #8ab8ff; }
-    .header-contact:hover { color: var(--navy); background: #fff; }
+    .desktop-nav a:hover { color: #a3c8ff; }
+    .header-contact:hover { color: var(--bar); background: #fff; }
     .button-primary:hover { background: #0846ba; }
     .contact-email:hover { color: var(--ink); background: #fff; }
     .contact-person:hover { translate: 0 -4px; box-shadow: 0 18px 40px rgb(4 20 60 / .35); }
