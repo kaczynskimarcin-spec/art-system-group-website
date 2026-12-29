@@ -113,6 +113,7 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .tech-stage { position: relative; scroll-margin: 100px 0 20px; grid-column: 2; grid-row: 1 / 6; min-height: min(clamp(360px, 34vw, 580px), 100svh - 290px); overflow: hidden; border-radius: 28px; background: #142536; }
 .tech-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity .7s ease, scale 1.2s var(--ease); }
 [src*="system-sswin"] { object-position: 50% 30%; }
+[src*="system-access"] { object-position: 50% 20%; }
 #tech-cctv:checked ~ .tech-stage .tech-photo-cctv,
 #tech-sswin:checked ~ .tech-stage .tech-photo-sswin,
 #tech-access:checked ~ .tech-stage .tech-photo-access,
