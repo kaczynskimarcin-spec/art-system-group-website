@@ -1,4 +1,4 @@
-# ART SYSTEM GROUP — Industrial Premium
+# ART SYSTEM GROUP - Industrial Premium
 
 Data: 14.11.2026. Lokalna gałąź: `design/industrial-premium`. Punktem odniesienia jest `cc8fd7e`, zachowany na gałęzi `audit/seo-security-optimization`. Gałąź `main` pozostaje na `3b905b4`. Nie wykonano pushowania, merge ani wdrożenia. Konfiguracja cPanel pozostaje bez zmian.
 
@@ -33,7 +33,7 @@ node tools/preview-industrial.mjs
 - Obecna wersja, zamrożona na `cc8fd7e`: http://127.0.0.1:8131/
 - Industrial Premium, aktualne pliki robocze: http://127.0.0.1:8132/
 
-Podgląd działa tylko na lokalnym interfejsie 127.0.0.1. Obecną wersję narzędzie odczytuje z Git do pamięci; nie wymaga przełączania gałęzi i nie nadpisuje plików. Można przełączać wersje w oknie porównania albo otworzyć dwa osobne okna przeglądarki. Porty 8130–8132 muszą być wolne. Jeśli podgląd już działa, wystarczy otworzyć powyższe linki. Zatrzymanie serwera uruchomionego w terminalu: Ctrl+C.
+Podgląd działa tylko na lokalnym interfejsie 127.0.0.1. Obecną wersję narzędzie odczytuje z Git do pamięci; nie wymaga przełączania gałęzi i nie nadpisuje plików. Można przełączać wersje w oknie porównania albo otworzyć dwa osobne okna przeglądarki. Porty 8130-8132 muszą być wolne. Jeśli podgląd już działa, wystarczy otworzyć powyższe linki. Zatrzymanie serwera uruchomionego w terminalu: Ctrl+C.
 
 ## Pliki
 
@@ -50,11 +50,11 @@ Podgląd działa tylko na lokalnym interfejsie 127.0.0.1. Obecną wersję narzę
 
 ## Testy
 
-214 zaliczone asercje, 0 niepowodzeń. HTML obu stron poprawny. JavaScript przechodzi `node --check`. Testy Chrome obejmują 10 szerokości strony głównej (320–1920 px), cztery polityki prywatności, wczytywanie zdjęć, układ, nagłówki, anchory, klawiaturę, menu, reduced motion i wersję bez JS. Brak poziomego przepełnienia, błędów konsoli i niedostępnych zasobów. Porównano metadane i treść prawną z wersją bazową.
+214 zaliczone asercje, 0 niepowodzeń. HTML obu stron poprawny. JavaScript przechodzi `node --check`. Testy Chrome obejmują 10 szerokości strony głównej (320-1920 px), cztery polityki prywatności, wczytywanie zdjęć, układ, nagłówki, anchory, klawiaturę, menu, reduced motion i wersję bez JS. Brak poziomego przepełnienia, błędów konsoli i niedostępnych zasobów. Porównano metadane i treść prawną z wersją bazową.
 
 Axe-core: 0 wykrytych naruszeń na obu stronach przy 390 i 1440 px. Przejrzano również zrzuty desktopowe i mobilne. Axe pozostawia ręczną ocenę złożonych teł fotograficznych i części odnośników ikonowych; sprawdzono jawne etykiety przycisków kontaktowych portfolio. Kontrola nie stanowi pełnego audytu WCAG. Testy przeglądarkowe wykonano w Chrome; Safari i Firefox nie były objęte tym przebiegiem.
 
-### Lighthouse — porównanie lokalne
+### Lighthouse - porównanie lokalne
 
 | Wariant | Profil | Wydajność | Dostępność | Best practices | SEO | LCP | CLS |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

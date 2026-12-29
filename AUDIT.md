@@ -1,4 +1,4 @@
-# ART SYSTEM GROUP — audyt i przygotowane poprawki
+# ART SYSTEM GROUP - audyt i przygotowane poprawki
 
 > Aktualizacja 13.11.2026: wersja opisana w pierwotnym audycie została zapisana i wysłana na GitHub jako `81967e5`. Późniejszą zmianę animacji i karty elektrycznej opisuje sekcja 9 oraz [audit/motion-results.json](audit/motion-results.json). Informacje poniżej o braku commita/pushowania i przycisku pauzy dotyczą wcześniejszego etapu.
 
@@ -23,7 +23,7 @@ Poprawioną wersję badano lokalnie przez HTTP, w osobnym profilu Chrome, z wymu
 | --- | --- | --- |
 | Critical | Nie potwierdzono problemu tej wagi. Odpowiedź 200 na `/.git/HEAD` okazała się stroną HTML „Weryfikacja”, a nie rozpoznawalnym plikiem Git. | Brak dowodu wycieku; blokady trzeba potwierdzić na hostingu. |
 | High | Aktywne grafiki miały wielomegabajtowe rozmiary; Lighthouse przed zmianami pobrał około 15,15 MB. Wszystkie oryginały zajmowały łącznie 17 487 152 B. | Dodano lżejsze warianty WebP i małe ikony; oryginały zachowano. |
-| High | Mobilny CSS przywracał pięć kolumn w sekcji usług. Na produkcji przy 390 px karty miały około 58–61 px szerokości. | Poprawiono siatkę: jedna kolumna do 430 px, dwie do 760 px. |
+| High | Mobilny CSS przywracał pięć kolumn w sekcji usług. Na produkcji przy 390 px karty miały około 58-61 px szerokości. | Poprawiono siatkę: jedna kolumna do 430 px, dwie do 760 px. |
 | High | HTTP, HTTPS, www i `/index.html` zwracały 200 bez przekierowań, z identyczną treścią główną. | Dodano canonical. Przekierowania 301 i wymuszenie HTTPS pozostają do zatwierdzenia na hostingu. |
 | High | `.cpanel.yml` nie kopiował `privacy.html`; wdrażanie zasobów po HTML zwiększało ryzyko chwilowych błędów po publikacji. | Dodano politykę i robots.txt; zasoby są kopiowane przed dokumentami HTML. Wdrożenie nadal nie jest transakcyjne. |
 | Medium | CSS na produkcji ma cache 604800 s; publikacja nowych reguł pod starym URL mogła pozostawić stary wygląd w przeglądarce. | Oba HTML używają wersji CSS, a strona główna także JS, w parametrze opartym na SHA-256. |
@@ -146,7 +146,7 @@ Nie sprawdzono kont cPanel/SSH/FTP, uprawnień plików, logów i kopii zapasowyc
 2. **Dane firmy:** potwierdzić aktualność adresu i telefonów przepisanych z istniejących dokumentów. Nie dodano godzin, współrzędnych, ocen, profili społecznościowych ani `areaServed`. Dawne realizacje w PL/UE nie zostały automatycznie uznane za aktualny obszar obsługi. Potwierdzić też obecne w oryginale liczby realizacji, klientów oraz zgody na materiały.
 3. **Search Console:** zweryfikować właściwość domenową, przesłać sitemapę po wdrożeniu, sprawdzić indeksację i canonical obu stron, błędy mobilne oraz dane Core Web Vitals. Poprawność JSON-LD sprawdzono przez parsowanie i własne asercje; po wdrożeniu potrzebny jest także Google Rich Results Test i Inspekcja URL. [Dokumentacja Google LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business).
 4. **Google Business Profile:** sprawdzić spójność rzeczywistej nazwy, adresu i kontaktów oraz faktycznego modelu obsługi. Nie tworzyć fikcyjnych oddziałów lub lokalizacji. Nie zmieniano profilu firmy.
-5. **Podstrony usług — propozycja, bez implementacji:** cztery odrębne podstrony CCTV, SSWiN, sieci LAN i instalacji elektrycznych mogą pomóc, jeśli firma dostarczy konkretne informacje o zakresie, projektowaniu, wdrożeniu, serwisie i udokumentowanych realizacjach. Każda powinna mieć własny cel i treść, link z oferty i kontakt, unikalne title/H1/canonical oraz wpis w sitemapie. Nie tworzyć podobnych stron dla listy miast ani kopii tych samych opisów.
+5. **Podstrony usług - propozycja, bez implementacji:** cztery odrębne podstrony CCTV, SSWiN, sieci LAN i instalacji elektrycznych mogą pomóc, jeśli firma dostarczy konkretne informacje o zakresie, projektowaniu, wdrożeniu, serwisie i udokumentowanych realizacjach. Każda powinna mieć własny cel i treść, link z oferty i kontakt, unikalne title/H1/canonical oraz wpis w sitemapie. Nie tworzyć podobnych stron dla listy miast ani kopii tych samych opisów.
 6. **Kolejny pomiar:** powtórzyć Lighthouse/PageSpeed na docelowym hostingu po wdrożeniu i oprzeć dalszą pracę nad LCP/INP na danych rzeczywistych użytkowników. Nie deklaruje się pozycji w Google ani produkcyjnego wyniku CWV.
 
 ## 8. Bezpieczne wdrożenie na Domenomanii
@@ -154,7 +154,7 @@ Nie sprawdzono kont cPanel/SSH/FTP, uprawnień plików, logów i kopii zapasowyc
 1. Zrobić kopię plików bieżącego `public_html`, obecnego `.htaccess` i konfiguracji domeny. Zanotować commit obecnie wdrożony i działającą gałąź cPanel. Nie zakładać, że jest to lokalne `redesign` albo `main`.
 2. Przejrzeć `git diff`, nowe pliki i `audit/results.json`. Zatwierdzić metadane firmy i wygląd na stagingu. Sprawdzić, czy ścieżka DEPLOYPATH z `.cpanel.yml` odpowiada właściwej domenie. Na stagingu ustawić osobny katalog docelowy oraz blokadę indeksowania i dostęp dla testerów.
 3. Dopiero po akceptacji utworzyć commit obejmujący poprawione pliki i nowe zasoby. Parametry `v` CSS/JS trzeba zmieniać przy kolejnych publikacjach tych plików; obecne wartości są skrótami ich treści. Nie dodawać `.idea`, narzędzi pomiarowych, kluczy ani plików środowiska.
-4. Wysłać zaakceptowaną gałąź do GitHub i wykonać przegląd/merge zgodnie z faktycznym procesem. To czynności właściciela po akceptacji — audyt ich nie wykonał. Najpierw ustalić, czy push uruchamia automatyczne wdrożenie.
+4. Wysłać zaakceptowaną gałąź do GitHub i wykonać przegląd/merge zgodnie z faktycznym procesem. To czynności właściciela po akceptacji - audyt ich nie wykonał. Najpierw ustalić, czy push uruchamia automatyczne wdrożenie.
 5. W cPanel → Git Version Control wybrać właściwe repozytorium i gałąź. Przy wdrożeniu ręcznym zaktualizować checkout z remote, sprawdzić commit i czysty working tree, następnie użyć Deploy HEAD Commit. `.cpanel.yml` musi być zapisany w commicie. [Wymagania i tryby wdrożeń cPanel](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-deployment/).
 6. Manifest kopiuje `assets/` przed CSS/JS i dokumentami. Kopiuje `robots.txt`, `sitemap.xml`, `privacy.html` i `index.html`. Nie kopiuje raportu, katalogów audit/deployment ani przykładowego `.htaccess`. Nie wykonuje kasowania plików produkcji. Zwykłe kopiowanie nie zapewnia atomowego wydania; wybrać okres małego ruchu i zachować możliwość natychmiastowego rollbacku.
 7. **Osobny etap serwerowy:** po akceptacji scalić `deployment/apache.htaccess.example` z istniejącą konfiguracją na stagingu. Nie nadpisywać reguł cPanel, SSL lub poczty. Potwierdzić brak 500, ochronę dotfiles, dostępność `.well-known`, MIME fontów i obrazów oraz brak naruszeń CSP. Następnie uzgodnione zmiany przenieść na produkcję. Przekierowania zacząć testować jako 302, a po poprawnym teście ustawić 301. HSTS dopiero po zweryfikowaniu HTTPS. CSP zacząć od Report-Only.
@@ -164,11 +164,11 @@ Nie sprawdzono kont cPanel/SSH/FTP, uprawnień plików, logów i kopii zapasowyc
 
 Źródła konfiguracji: [nagłówki Apache](https://httpd.apache.org/docs/2.4/mod/mod_headers.html), [konfiguracja i zgodność LiteSpeed](https://docs.litespeedtech.com/lsws/configuration/). Przykład wymaga rzeczywistych uprawnień i ustawień hostingu, których audyt nie otrzymał.
 
-## 9. Usunięcie kontrolki animacji i strzałki — 13.11.2026
+## 9. Usunięcie kontrolki animacji i strzałki - 13.11.2026
 
 Na prośbę użytkownika przed zmianami wykonano commit i push dotychczasowej wersji: `81967e5`, gałąź `audit/seo-security-optimization`.
 
-Usunięto przycisk „Wstrzymaj animacje”, jego obsługę JavaScript i style oraz strzałkę w karcie „Instalacje elektryczne”. Zachowano oryginalne klatki i tempo animacji. Ułamkowa liczba powtórzeń kończy ruch tła i orbit po 4,4–4,5 s; `forwards` utrzymuje ostatnią klatkę. Rozwiązanie działa także bez JavaScriptu. Nie ma już automatycznego ruchu trwającego ponad 5 sekund, który wymagałby kontrolki według [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html).
+Usunięto przycisk „Wstrzymaj animacje”, jego obsługę JavaScript i style oraz strzałkę w karcie „Instalacje elektryczne”. Zachowano oryginalne klatki i tempo animacji. Ułamkowa liczba powtórzeń kończy ruch tła i orbit po 4,4-4,5 s; `forwards` utrzymuje ostatnią klatkę. Rozwiązanie działa także bez JavaScriptu. Nie ma już automatycznego ruchu trwającego ponad 5 sekund, który wymagałby kontrolki według [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html).
 
 Zachowano `prefers-reduced-motion`, reakcję na zmianę preferencji w czasie działania strony, animacje ujawniania kart i efekty interakcji. Pozostałe zmiany SEO, wydajności i dostępności zachowano. Zaktualizowano wersje CSS i JS w adresach zasobów, także w polityce prywatności.
 

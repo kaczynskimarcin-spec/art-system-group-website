@@ -1,4 +1,4 @@
-# ART SYSTEM GROUP — Company Website
+# ART SYSTEM GROUP - Company Website
 
 A responsive website for a company delivering **CCTV, intrusion alarm, LAN and electrical installation services**. Built with HTML, CSS and vanilla JavaScript and prepared for deployment on cPanel.
 
