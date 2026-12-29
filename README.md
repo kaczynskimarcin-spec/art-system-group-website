@@ -2,7 +2,7 @@
 
 A responsive website for a company delivering **CCTV, intrusion alarm, LAN and electrical installation services**. Built with HTML, CSS and vanilla JavaScript and prepared for deployment on cPanel.
 
-**Live site:** [artsystem-group.pl](https://artsystem-group.pl/) · **Languages:** Polish · **Status:** source code on `main`
+**Live site:** [artsystem-group.pl](https://artsystem-group.pl/) · **Languages:** Polish, English, German · **Status:** source code on `main`
 
 ## The problem
 
@@ -10,17 +10,18 @@ The company needed a clear, mobile-friendly way to present its services, selecte
 
 ## What I built
 
-- **Company website:** About, technical systems, selected projects, process, contact and a separate privacy page.
+- **Company website:** About, technical systems, selected projects, process, contact and a separate privacy page, plus Polish subpages for services, company, projects and contact.
+- **Interactive 3D camera:** a self-made Blender model that follows the cursor, drawn from pre-rendered frames on a canvas.
 - **Responsive interface:** desktop and mobile layouts, mobile navigation with keyboard controls, visible focus states, skip link and support for reduced motion.
 - **Performance work:** responsive WebP images, lazy loading below the fold, preloaded hero image, locally hosted Manrope fonts and versioned CSS/JS assets.
 - **SEO foundations:** descriptive metadata, canonical URLs, Open Graph/Twitter previews, `LocalBusiness` JSON-LD, `robots.txt` and `sitemap.xml`.
-- **Maintainable delivery:** a Git/cPanel deployment manifest that publishes site assets before HTML, plus an example of server hardening rules for separate review.
+- **Maintainable delivery:** a Git/cPanel deployment manifest that publishes site assets before HTML, plus redirects and security headers in `.htaccess`.
 
 No frontend framework, build step, tracking SDK or external JavaScript library is required.
 
 ## Results from the local audit
 
-The repository documents a before/after **Lighthouse 13.6.0** comparison, run locally on the same test setup on **13 November 2026**:
+These figures describe the version before the December 2026 redesign and have not been re-measured since. The repository documents a before/after **Lighthouse 13.6.0** comparison, run locally on the same test setup on **13 November 2026**:
 
 | Lighthouse metric | Mobile before | Mobile after | Desktop before | Desktop after |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,23 +64,25 @@ Open [http://localhost:8000](http://localhost:8000). An HTTP server is recommend
 
 ```text
 index.html                    Main website
+en/, de/                      English and German versions of the main page
+uslugi/, o-firmie/, realizacje/, kontakt/   Polish subpages
 privacy.html                  Privacy information
 style.css                     Layout, typography and responsive styles
-script.js                     Mobile navigation and reveal interactions
+script.js                     Navigation, language switch and camera
 assets/                       Images, favicons and self-hosted fonts
 robots.txt                    Search crawler directives
 sitemap.xml                   Public URL sitemap
 .cpanel.yml                   Deployment task manifest
 AUDIT.md                      Audit, changes and limitations
 audit/                        Recorded local test results
-deployment/apache.htaccess.example   Optional server configuration example
+.htaccess                     Redirects, security headers and caching
 ```
 
 ## Deployment and outstanding checks
 
 `.cpanel.yml` defines deployment tasks for the hosting environment, including the privacy page and search-engine files. **A merge to `main` is not, by itself, confirmation that the current public site has been deployed and verified.**
 
-The sample `deployment/apache.htaccess.example` is **not deployed automatically**; redirects, security headers and HTTPS/HSTS settings require separate review on the actual hosting configuration. After release, recheck the live site, browser console, indexing and real-world performance.
+The deployment replaces only the block between `# BEGIN ART SYSTEM` and `# END ART SYSTEM` in the server's `.htaccess`; rules added by the host are kept. After release, recheck the live site, browser console, indexing and real-world performance.
 
 ---
 
