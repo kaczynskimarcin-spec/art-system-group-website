@@ -45,8 +45,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // Po starcie doczytuje zdjęcia z dalszych sekcji, żeby były gotowe przy skoku z menu.
     window.addEventListener("load", () => document.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = "eager"; }));
 
+    // Zmiana języka: nowa strona przejmuje przewinięcie i ustawienie kamery.
+    const saved = JSON.parse(sessionStorage.getItem("lang-state") || "null") || {};
+    sessionStorage.removeItem("lang-state");
+    if (saved.scroll) window.scrollTo({ top: saved.scroll * document.documentElement.scrollHeight, behavior: "instant" });
+    const state = {};
+
     const lang = document.querySelector(".lang");
     if (lang) {
+        lang.addEventListener("click", event => {
+            if (!event.target.closest("a")) return;
+            state.scroll = window.scrollY / document.documentElement.scrollHeight;
+            state.saveCamera?.();
+            try { sessionStorage.setItem("lang-state", JSON.stringify(state)); } catch { /* brak miejsca: zwykłe przejście */ }
+        });
         document.addEventListener("click", event => { if (!lang.contains(event.target)) lang.open = false; });
         lang.addEventListener("keydown", event => {
             if (event.key !== "Escape") return;
@@ -76,7 +88,18 @@ document.addEventListener("DOMContentLoaded", () => {
             const canvas = camera.querySelector("canvas");
             const context = canvas.getContext("2d");
             let frames, last = 0;
-            let position = START, target = START, drawn = -1, running = false;
+            let position = saved.position ?? START, target = position, drawn = -1, running = false;
+
+            // Linia skanowania trzyma się obiektywu.
+            const aim = frame => {
+                const half = frame < 12 ? 0 : 1, mix = frame / 12 - half;
+                ["--lens-x", "--lens-y", "--lens-w"].forEach((name, i) =>
+                    camera.style.setProperty(name, LENS[half][i] + (LENS[half + 1][i] - LENS[half][i]) * mix + "%"));
+            };
+            if (saved.image) {
+                camera.querySelector("img").src = saved.image;
+                aim(saved.position);
+            }
 
             const draw = () => {
                 const frame = Math.round(position);
@@ -85,9 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const { width, height } = canvas;
                 context.clearRect(0, 0, width, height);
                 context.drawImage(frames, frame % COLUMNS * width, Math.floor(frame / COLUMNS) * height, width, height, 0, 0, width, height);
-                const half = frame < 12 ? 0 : 1, mix = frame / 12 - half;
-                ["--lens-x", "--lens-y", "--lens-w"].forEach((name, i) =>
-                    camera.style.setProperty(name, LENS[half][i] + (LENS[half + 1][i] - LENS[half][i]) * mix + "%"));
+                aim(frame);
             };
             const step = now => {
                 position += (target - position) * (1 - Math.exp(-Math.min(now - last, 50) / 90));
@@ -100,6 +121,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 frames = bitmap;
                 draw();
                 camera.classList.add("live");
+                state.saveCamera = () => {
+                    state.position = drawn;
+                    state.image = canvas.toDataURL("image/webp", .9);
+                };
                 window.addEventListener("pointermove", event => {
                     if (event.pointerType === "touch" || window.scrollY > window.innerHeight) return;
                     target = event.clientX / window.innerWidth * LAST;
