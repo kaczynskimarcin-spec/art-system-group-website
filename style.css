@@ -134,14 +134,18 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
 .process-step h3::before { content: counter(step) '. '; color: var(--blue); }
 .process-step p { margin-top: 4px; color: var(--muted); }
 
-.contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px clamp(40px, 7vw, 130px); color: #fff; background: #0c2340; }
-.contact :focus-visible { outline-color: #7db8ff; }
-.contact p { color: #b6c7da; }
-.contact-intro p { max-width: 30em; margin: 20px 0 32px; }
-.contact-email { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 600; color: #0c2340; background: #fff; transition: background .2s; }
-.contact-cards { display: grid; gap: 16px; }
-.contact-cards article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: clamp(20px, 2vw, 32px); border-radius: 24px; background: #15304f; }
-.contact-cards a { padding: 9px 0; font-size: 21px; font-weight: 600; white-space: nowrap; color: #9fcbff; }
+.contact { padding: 0 clamp(12px, 2.4vw, 44px) clamp(12px, 2.4vw, 44px); }
+.contact-tile { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(28px, 3vw, 56px) clamp(32px, 5vw, 96px); min-height: min(720px, 100svh - 130px); padding: clamp(28px, 4vw, 76px); border-radius: 32px; color: #fff; background: linear-gradient(118deg, transparent 47%, #0a4fd0 47% 58%, transparent 58% 62%, #0a4fd0 62% 73%, transparent 73% 77%, #071f57 77% 88%, transparent 88%), var(--blue); }
+.contact-tile :focus-visible { outline-color: #fff; }
+.contact h2 { font-size: clamp(38px, 5vw, 88px); line-height: 1; }
+.contact-intro p { max-width: 25em; margin: clamp(18px, 1.8vw, 30px) 0 clamp(24px, 2.4vw, 40px); font-size: 1.1em; }
+.contact-email { display: inline-flex; align-items: center; min-height: 56px; padding: 0 clamp(14px, 4.5vw, 30px); border-radius: 999px; font-size: 18px; font-weight: 600; white-space: nowrap; background: var(--ink); transition: background .2s, color .2s; }
+.contact-people { display: grid; gap: 16px; }
+.contact-person { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 20px; padding: clamp(20px, 2vw, 34px); border-radius: 24px; font-size: 16px; line-height: 1.5; color: var(--muted); background: #fff; transition: translate .3s var(--ease), box-shadow .3s; }
+.contact-person b { display: block; font-size: 19px; font-weight: 600; color: var(--ink); }
+.contact-person strong { grid-row: 2; grid-column: 1 / -1; font-size: clamp(27px, 2.9vw, 50px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap; color: var(--ink); transition: color .2s; }
+.contact-call { padding: 10px 22px; border-radius: 999px; font-weight: 600; color: #fff; background: var(--blue); }
+.company-data { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-style: normal; }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 32px var(--gutter); font-size: 14px; color: var(--muted); }
 .legal-link { display: inline-block; margin-left: 12px; padding: 4px 0; }
 
@@ -162,8 +166,9 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
     .desktop-nav a:hover, .legal-link:hover { color: var(--blue); }
     .header-contact:hover { background: var(--blue); }
     .button-primary:hover { background: #0846ba; }
-    .contact-email:hover { background: #cfe4ff; }
-    .contact-cards a:hover { color: #fff; }
+    .contact-email:hover { color: var(--ink); background: #fff; }
+    .contact-person:hover { translate: 0 -4px; box-shadow: 0 18px 40px rgb(4 20 60 / .35); }
+    .contact-person:hover strong { color: var(--blue); }
     .text-link:hover { text-decoration-color: var(--blue); }
     .clients li:hover img { filter: none; }
     .tech-label:hover { color: var(--ink); }
@@ -187,7 +192,8 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
     .tech-radio:checked + .tech-label strong { translate: none; }
     .tech-radio { grid-column: 1 / -1; grid-row: 1; }
     .tech-stage { grid-column: 1 / -1; grid-row: 1; min-height: 0; aspect-ratio: 1.1; margin-bottom: 12px; }
-    .about-intro, .contact { grid-template-columns: 1fr; }
+    .about-intro { grid-template-columns: 1fr; }
+    .contact-tile { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 }
 @media (max-width: 560px) {
     body { font-size: 16px; }
@@ -198,6 +204,9 @@ h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em
     .experience, .process { grid-template-columns: 1fr; }
     .project-grid { grid-template-columns: 1fr 1fr; }
     .process-photo { aspect-ratio: 1; object-position: top; }
+    .contact-tile { padding: 32px 18px; border-radius: 24px; }
+    .contact-person { grid-template-columns: 1fr; border-radius: 18px; }
+    .contact-call { padding: 12px; text-align: center; }
     .project-grid img, .process-photo, .tech-stage { border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
